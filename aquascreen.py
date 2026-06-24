@@ -1,6 +1,6 @@
 #!/usr/bin/python
 
-import os, argparse, sys, json
+import os, argparse, sys, json, subprocess
 
 def parse_args():
 	parser = argparse.ArgumentParser(epilog='\tExample: \r\npython ' + sys.argv[0] + " -d example.com")
@@ -21,8 +21,14 @@ def aqua():
 
 def screenshot():
 	# Execute Webscreenshot python script to start taking screenshots of the dumped subdomains from Aquatone
-	path = '/Users/yassineaboukir/desktop/tools/webscreenshot/webscreenshot.py -i /Users/yassineaboukir/desktop/tools/webscreenshot/'+domain+'.txt -o /Users/yassineaboukir/desktop/tools/webscreenshot/'+domain+' -w 5'
-	os.system('python ' + path)
+	script_path = '/Users/yassineaboukir/desktop/tools/webscreenshot/webscreenshot.py'
+	input_path = '/Users/yassineaboukir/desktop/tools/webscreenshot/' + domain + '.txt'
+	output_path = '/Users/yassineaboukir/desktop/tools/webscreenshot/' + domain
+	subprocess.run(
+		[sys.executable, script_path, '-i', input_path, '-o', output_path, '-w', '5'],
+		check=True,
+		shell=False,
+	)
 
 if __name__ == '__main__':
 	aqua()
